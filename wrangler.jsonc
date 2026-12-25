@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "app-over-50",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/", "/api/*", "/manifest.webmanifest"] },
+  // database_id: written by "wrangler d1 create app-over-50" before the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "app-over-50", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "secrets": { "required": ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}
