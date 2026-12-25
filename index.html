@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Prototipo app over 50</title>
+<meta name="claude:search" content="Clickable phone mock-up, in Italian, of a morning stretching app for people over 50. An optional guided session shows gentle chair stretches, explains their benefit and changes with the feedback given. Large buttons log today's stretching, record how the body feels by area and sensation, and show the week and month. Warm sunrise colours. Also: habit tracker, body diary, prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--out:light-dark(#f7b267,#241428);--bg:light-dark(#fffaf3,#301c36);--ink:light-dark(#2e1a35,#fff3e4);--soft:light-dark(#ffe6c7,#48304f);--line:light-dark(#8d7590,#a98bab);--go:light-dark(#b3204f,#ff9db5);--on:light-dark(#fff,#2e1020);--sky:light-dark(#ffd49c,#5a2f56);--hill:light-dark(#e8834f,#7d3f55);--sun:light-dark(#fff3c4,#ffc98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--out);color:var(--ink);font:19px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,300px) 400px;gap:56px;justify-content:center;align-items:center;min-height:100vh;padding:24px}
+aside h1{font-size:36px;line-height:1.08;margin:0 0 12px}aside p{margin:0 0 16px}
+#phone{position:relative;height:820px;max-height:calc(100vh - 48px);background:var(--bg);border:10px solid #1d1020;border-radius:48px;overflow:hidden;display:flex;flex-direction:column}
+#app{flex:1;overflow-y:auto;padding:0 18px 24px}
+h2{font-size:29px;line-height:1.12;margin:20px 0 10px}h3{font-size:21px;margin:26px 0 10px}
+p{margin:0 0 12px}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:16px;min-height:52px;padding:8px 14px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:4px solid var(--go);outline-offset:2px}
+button.go{background:var(--go);color:var(--on);width:100%;min-height:68px;font-size:23px}
+.wide{width:100%}button.txt{background:none;text-decoration:underline;width:100%}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+.hero{display:block;width:calc(100% + 36px);margin:0 -18px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>button{flex:1 1 auto}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.wk button{padding:0;border-radius:50%;width:100%;max-width:46px;aspect-ratio:1;min-height:0;justify-self:center;border:2px solid var(--line);background:none}
+.wk button.d{background:var(--go);border-color:var(--go);color:var(--on)}.wk .t{outline:3px solid var(--ink);outline-offset:2px}
+.body{display:grid;grid-template-columns:1fr 84px 1fr;gap:6px;align-items:center}.body div{display:grid;gap:8px}.body button{padding:6px 4px;font-size:18px}
+.box{background:var(--soft);border-radius:18px;padding:14px 16px;margin:14px 0}.box button{background:var(--bg);width:100%}.box p:last-child{margin:0}
+.warn{border:3px solid var(--go);background:none}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+textarea{width:100%;font:inherit;color:inherit;background:none;border:2px solid var(--line);border-radius:14px;padding:12px;min-height:88px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px 12px;border-top:2px solid var(--soft)}nav button{font-size:17px;padding:4px;background:none}
+a{color:inherit}ol{margin:0 0 12px;padding-left:26px}ol li{display:list-item;border:0;padding:3px 0}.big{text-align:center;font-weight:700;font-size:23px;margin:14px 0}.big b{display:block;font-size:64px;line-height:1}.col{display:grid;gap:10px}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:17px}#cal span{padding:7px 0;border-radius:10px;border-bottom:5px solid transparent}#cal .d{background:var(--go);color:var(--on);font-weight:700}#cal .f{border-bottom-color:var(--ink)}
+.step{display:flex;align-items:center;gap:8px}.step button{width:52px;font-size:24px;padding:0}.step b{min-width:58px;text-align:center}
+#push{position:absolute;z-index:2;inset:12px 10px auto;background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:0 10px 30px #0006;text-align:left;font-weight:400;padding:12px 16px}#push b{display:block}
+[hidden]{display:none!important}
+@media(max-width:800px){main{display:block;padding:0;min-height:0}#phone{height:calc(100vh - 0px);height:100dvh;max-height:none;border:0;border-radius:0}aside{padding:24px 18px 40px}aside h1{font-size:30px}}
+</style></head><body><main>
+<aside><h1>Prova l'app come se fossi tuo padre o tua madre</h1>
+<p>Tocca i pulsanti: tutto funziona, anche lo stretching guidato. I dati dei giorni passati sono di esempio e nulla viene salvato.</p>
+<button id="show">Mostra il promemoria delle 10</button><p style="margin-top:20px;font-size:17px">Esercizi adattati da quelli del servizio sanitario inglese: <a href="https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/sitting-exercises/">da seduti</a> e <a href="https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/flexibility-exercises/">di flessibilità</a>. Da far rivedere a un fisioterapista prima dell'uso vero.</p></aside>
+<div id="phone"><button id="push" hidden><b>Buongiorno!</b>Due minuti di stretching? Tocca per segnarlo.</button><div id="app"></div>
+<nav id="nav"></nav></div></main>
+<script>{
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const now=new Date(),day=n=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+n),T=key(now),dow=(now.getDay()+6)%7;
+const L=['Testa','Spalle','Schiena','Braccia','Mani','Anche'],R=['Collo','Petto','Pancia','Gambe','Ginocchia','Piedi'];
+const P={Testa:[[42,20]],Collo:[[42,43]],Spalle:[[23,60],[61,60]],Petto:[[42,72]],Schiena:[[42,92]],Pancia:[[42,110]],Braccia:[[14,95],[70,95]],Mani:[[9,138],[75,138]],Anche:[[31,132],[53,132]],Gambe:[[31,160],[53,160]],Ginocchia:[[31,186],[53,186]],Piedi:[[29,238],[55,238]]};
+const X={
+marcia:{n:'Marcia da seduti',z:['Anche','Ginocchia','Gambe'],k:2,h:2,lo:3,hi:5,c:['Alza','Giù'],p:['Siediti diritto e tieniti ai lati della sedia.','Alza un ginocchio fin dove è comodo.','Riappoggia il piede piano e cambia gamba.'],w:'Scalda il corpo e rinforza anche e cosce, che servono per camminare e per alzarsi dalla sedia.',d:'<path d="M150 66v102M150 122h58M204 122v46"/>|<path d="M166 110 168 64M166 110h44v54h14M166 110l46-22 4 48 13 2M168 70l-6 36"/>|170,38|M250 120V82M240 92l10-12 10 12'},
+collo:{n:'Gira la testa',z:['Collo','Testa'],k:2,h:5,lo:2,hi:3,c:['Tieni','Torna al centro'],p:['Spalle rilassate, sguardo in avanti.','Gira piano la testa verso una spalla, fin dove è comodo.','Torna al centro e cambia lato.'],w:'Mantiene mobile il collo. Aiuta quando ti volti, per esempio in strada o in auto.',d:'|<path d="M190 100v26M116 186q4-54 74-58 70 4 74 58"/>|190,74,34|M140 40q50-44 100 0M242 22v20h-20'},
+petto:{n:'Apri il petto',z:['Petto','Spalle','Braccia'],k:1,h:5,lo:3,hi:5,c:['Tieni e respira','Rilassa'],p:['Siediti in avanti, lontano dallo schienale.','Porta le spalle indietro e in basso, le braccia ai lati.','Spingi piano il petto in avanti e in alto.'],w:'Allunga il petto e aiuta la postura, soprattutto se stai molto seduto.',d:'<path d="M160 122h60M162 122v46M218 122v46"/>|<path d="M190 60v52M190 68l-62 14M190 68l62 14M190 112l-20 10v44M190 112l20 10v44"/>|190,36|M110 66 92 82l20 12M270 66l18 16-20 12'},
+torsione:{n:'Ruota il busto',z:['Schiena','Spalle','Pancia'],k:2,h:5,lo:3,hi:5,c:['Tieni','Torna al centro'],p:['Piedi a terra, braccia incrociate sul petto.','Tieni fermi i fianchi e gira piano il busto da un lato.','Torna al centro e cambia lato.'],w:'Mantiene flessibile la parte alta della schiena. Aiuta quando ti giri o prendi qualcosa di lato.',d:'<path d="M160 122h60M162 122v46M218 122v46"/>|<path d="M190 60v52M190 66l-24 20 38 0M190 66l24 20-38 0M190 112l-20 10v44M190 112l20 10v44"/>|190,36|M136 96q54 40 108 0M246 114v-20h-20'},
+caviglie:{n:'Muovi le caviglie',z:['Piedi','Gambe','Ginocchia'],k:2,h:2,lo:3,hi:5,c:['Punta avanti','Punta verso di te'],p:['Tieniti ai lati della sedia.','Stendi una gamba, sollevata da terra.','Porta la punta avanti e poi verso di te, poi cambia piede.'],w:'Mantiene mobili le caviglie e fa lavorare i polpacci, dopo una notte o molte ore da fermi.',d:'<path d="M150 66v102M150 122h58M204 122v46"/>|<path d="M166 110 168 64M166 110h44v54h14M166 110l50 0 48-6 2-20M168 70l-6 36"/>|170,38|M286 116q14-16 2-34M278 90l10-10 10 12'},
+fianco:{n:'Piegati di lato, in piedi',z:['Schiena','Anche'],k:2,h:2,lo:2,hi:3,c:['Scendi','Torna su'],p:['In piedi vicino a un tavolo, piedi larghi come i fianchi.','Fai scivolare una mano lungo la gamba, fin dove è comodo.','Torna su piano e cambia lato.'],w:'Aiuta a ritrovare flessibilità nella parte bassa della schiena.',d:'|<path d="M180 114q0-26 20-46M200 70l22 24-2 40M200 70l-28 20-10 28M180 114l-18 58M180 114l20 58"/>|214,46|M252 76q18 20 10 46M250 112l12 12 12-14'},
+polpacci:{n:'Allunga i polpacci, in piedi',z:['Gambe','Piedi','Ginocchia','Mani'],k:2,h:10,lo:2,hi:3,c:['Tieni e respira','Cambia gamba'],p:['Appoggia le mani al muro.','Porta una gamba indietro, tesa, con il tallone a terra.','Piega un poco quella davanti, poi cambia gamba.'],w:'Scioglie i polpacci, che lavorano a ogni passo e sulle scale.',d:'<path d="M266 20v150"/>|<path d="M186 108 210 62M210 66l48-6M186 108l-44 60h14M186 108l32 16-4 44h14"/>|220,40|M112 140v26M102 156l10 12 10-12'}};
+const BASE=['marcia','collo','petto','torsione','caviglie'];
+const pic=d=>{const[a,b,h,w]=d.split('|'),[x,y,q=14]=h.split(',');return `<svg class="hero" viewBox="0 0 380 190" aria-hidden="true"><path fill="var(--sky)" d="M0 0h380v190H0z"/><path fill="var(--hill)" d="M0 170h380v20H0z"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--line)" stroke-width="8">${a}</g><g stroke="var(--ink)" stroke-width="13">${b}</g><path stroke="var(--go)" stroke-width="6" d="${w}"/></g><circle cx="${x}" cy="${y}" r="${q}" fill="var(--ink)"/></svg>`};
+let tick=0;const stop=()=>{clearInterval(tick);tick=0};
+let S={lv:{},no:{},g:null,tab:'oggi',done:{},min:{},feel:{},goal:4,hour:10,later:false,z:'',s:'',q:''};
+for(let i=1;i<45;i++){const k=key(day(-i));if([0,2,3,5].includes((day(-i).getDay()+6)%7)&&i%9)S.done[k]=1}
+S.feel[key(day(-2))]={m:'Così così',e:[{z:'Ginocchia',s:'Rigidità',q:'Poco'}],n:''};S.feel[key(day(-6))]={m:'Così così',e:[{z:'Schiena',s:'Dolore',q:'Abbastanza'}],n:'Dopo il giardino'};
+const btn=(a,v,t,on,c='')=>`<button data-a="${a}" data-v="${v}" ${on===undefined?'':`aria-pressed="${!!on}"`} class="${c}">${t}</button>`;
+const week=()=>[0,1,2,3,4,5,6].map(i=>day(i-dow)),count=()=>week().filter(d=>S.done[key(d)]).length;
+const hero=ok=>`<svg class="hero" viewBox="0 0 380 190" aria-hidden="true"><path fill="var(--sky)" d="M0 0h380v190H0z"/><circle cx="270" cy="${ok?62:112}" r="46" fill="var(--sun)"/><path fill="var(--hill)" d="M0 150q95-44 190-14t190-12v66H0z"/><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="13">${ok?'<path d="M130 88v44M130 92 104 62 98 34M130 92l26-30 6-28M130 132l-16 44M130 132l16 44"/>':'<path d="M130 132q2-26 16-42M146 90l18-22 28-8M146 90l-22 22 4 22M130 132l-16 44M130 132l16 44"/>'}</g><circle cx="${ok?130:160}" cy="${ok?62:72}" r="14" fill="var(--ink)" ${ok?'':'transform="translate(-4 -14)"'}/></svg>`;
+function oggi(){const c=count(),ok=S.done[T],left=S.goal-c,f=S.feel[T],p=plan();
+return hero(ok)+`<h2>${ok?'Fatto, ottimo!':'Hai fatto stretching oggi?'}</h2>`+
+(ok?`<p>Quanto è durato? Puoi anche non dirlo.</p><div class="row">${['5','10','20','30+'].map(m=>btn('min',m,m+' min',S.min[T]==m)).join('')}</div>${btn('undo','','Ho sbagliato, annulla',undefined,'txt')}`
+:btn('done','','Sì, fatto',undefined,'go')+(p.rest||!p.list.length?'':`<div style="margin-top:10px">${btn('tab','guida',`Guidami, circa ${mins(p.list)} min`,undefined,'wide')}</div>`)+(S.later?`<p class="box">Va bene, te lo ricordo alle ${S.hour+2}:00.</p>`:btn('later','','Più tardi',undefined,'txt')))+
+`<h3>Questa settimana: ${c} ${c==1?'giorno':'giorni'} su ${S.goal}</h3><div class="wk">${week().map((d,i)=>{const k=key(d);return `<button data-a="day" data-v="${k}" class="${S.done[k]?'d':''} ${k==T?'t':''}" ${i>dow?'disabled':''} aria-pressed="${!!S.done[k]}" aria-label="${d.toLocaleDateString('it',{weekday:'long',day:'numeric'})}">${'LMMGVSD'[i]}</button>`}).join('')}</div>
+<p style="margin-top:12px">${left>0?(left==1?'Ne manca uno al tuo obiettivo.':`Ne mancano ${left} al tuo obiettivo.`):'Obiettivo raggiunto. Niente promemoria fino a lunedì.'} Hai dimenticato un giorno? Toccalo.</p>
+<div class="box"><p><b>Come ti senti oggi?</b> ${f?esc(f.m):''}</p>${btn('tab','sento',f?'Vedi o cambia':'Raccontalo',undefined,'')}</div>`}
+const reps=k=>Math.min(X[k].hi,X[k].lo+(S.lv[k]||0));
+function plan(){const f=S.feel[T],bad=f?f.e.map(x=>x.z):[];if(S.z&&S.tab=='sento')bad.push(S.z);
+const all=[...BASE,...(Object.values(S.lv).filter(v=>v>0).length>2?['fianco','polpacci']:[])],hurt=k=>X[k].z.find(z=>bad.includes(z));
+return{rest:!!f&&(f.m=='Male'||bad.includes('Petto')),list:all.filter(k=>!S.no[k]&&!hurt(k)),out:all.filter(k=>!S.no[k]&&hurt(k)).map(k=>[k,hurt(k)]),no:all.filter(k=>S.no[k])}}
+const mins=l=>Math.max(1,Math.round(l.reduce((t,k)=>t+reps(k)*X[k].k*(X[k].h+2)+25,0)/60));
+function guida(){const p=plan(),g=S.g,back=btn('tab','oggi','Torna a Oggi',undefined,'txt');
+if(!g){if(p.rest||!p.list.length)return `<h2>Oggi meglio riposare</h2><p class="box">Da come hai detto di sentirti, oggi non ti propongo esercizi. Se il fastidio continua, parlane con il medico.</p>${back}`;
+return `<h2>Il tuo stretching di oggi</h2><p>${p.list.length} ${p.list.length==1?'esercizio':'esercizi'}, circa ${mins(p.list)} min. Ti serve una sedia stabile, senza ruote.</p>${p.out.length?`<div class="box"><p><b>L'ho adattato a come stai.</b> Oggi salto ${p.out.map(([k,z])=>`“${X[k].n}” (${z.toLowerCase()})`).join(', ')}.</p></div>`:''}
+<ul>${p.list.map(k=>`<li><span><b>${X[k].n}</b><br>${reps(k)} volte${X[k].k>1?' per lato':''}</span></li>`).join('')}</ul>${p.no.length?`<h3>Messi da parte</h3><p>Ti avevano dato fastidio.</p><ul>${p.no.map(k=>`<li><span>${X[k].n}</span>${btn('back',k,'Riprova')}</li>`).join('')}</ul>`:''}
+<p class="box">Muoviti piano e respira. Devi sentire tirare, mai dolore. Se hai una malattia o un intervento recente, chiedi prima al medico.</p>${btn('start','','Comincia',undefined,'go')}${back}`}
+if(g.i>=g.l.length){const by=v=>g.l.filter(k=>g.f[k]==v).map(k=>X[k].n),e=by('Facile'),b=by('Fastidio');
+return hero(true)+`<h2>${g.stop?'Va bene così':'Finito, ottimo!'}</h2><p>${S.done[T]?'Lo stretching di oggi è già segnato.':'Oggi non ho segnato nulla.'}</p><div class="box"><p><b>La prossima volta</b></p><p>${[e.length?`Qualche ripetizione in più per: ${e.join(', ')}.`:'',b.length?`Metto da parte: ${b.join(', ')}.`:'',Object.values(S.lv).filter(v=>v>0).length>2?'Aggiungo due esercizi in piedi.':'',!e.length&&!b.length?'Gli stessi esercizi, allo stesso ritmo.':''].filter(Boolean).join(' ')}</p></div>${b.length?btn('tab','sento','Segna dove hai sentito fastidio',undefined,'go'):''}${btn('tab','oggi','Torna a Oggi',undefined,'txt')}`}
+const k=g.l[g.i],x=X[k];
+return pic(x.d)+`<p style="margin:14px 0 0">Esercizio ${g.i+1} di ${g.l.length}</p><h2 style="margin-top:2px">${x.n}</h2>`+(g.ph=='fb'?`<h3 style="margin-top:8px">Com'è andato?</h3><div class="col">${btn('fb','Facile','Facile')}${btn('fb','Giusto','Giusto')}${btn('fb','Fastidio','Mi ha dato fastidio')}</div><div class="box"><p><b>Perché fa bene.</b> ${x.w}</p></div>`
+:`<ol>${x.p.map(t=>`<li>${t}</li>`).join('')}</ol><div class="big" id="count" aria-live="off">${reps(k)} volte${x.k>1?' per lato':''}</div>${btn('play','','Conta con me',undefined,'go')}<div class="row" style="margin-top:10px">${btn('did','','Fatto')}${btn('fb','Fastidio','Mi dà fastidio')}</div><div class="box"><p><b>Perché fa bene.</b> ${x.w}</p></div>`)+btn('quit','','Basta per oggi',undefined,'txt')}
+function play(){stop();const k=S.g.l[S.g.i],x=X[k],n=reps(k)*x.k;let r=0,t=-3;const show=()=>{const c=$('count');if(!c)return stop();
+if(t<0){c.innerHTML=`<b>${-t}</b>Preparati`}else if(t<x.h)c.innerHTML=`<b>${x.h-t}</b>${x.c[0]}, ${r+1} di ${n}`;else c.innerHTML=`<b>·</b>${x.c[1]}`;
+if(++t>x.h+2){t=0;if(++r>=n){stop();S.g.ph='fb';draw();$('app').scrollTop=0}}};show();tick=setInterval(show,1000)}
+function sento(){const f=S.feel[T],bad=f&&f.m!='Bene',e=f?f.e:[],hot=[S.z,...e.map(x=>x.z)];
+let h=`<h2>Come ti senti oggi?</h2><div class="row">${['Bene','Così così','Male'].map(m=>btn('mood',m,m,f&&f.m==m)).join('')}</div>`;
+if(!f)return h+`<p class="box">Basta un tocco. Se qualcosa ti dà fastidio, poi puoi dire dove.</p>`;
+if(!bad)return h+`<p class="box"><b>Bene così!</b> È già segnato, non devi fare altro.</p>`;
+if(f.m=='Male')h+=`<p class="box">Oggi riposati pure: niente promemoria per lo stretching.</p>`;
+if(hot.includes('Petto'))h+=`<div class="box warn"><p><b>Dolore al petto forte, improvviso o con fiato corto? Chiama subito il 112.</b></p></div>`;
+if(e.length)h+=`<h3>Hai segnato</h3><ul>${e.map((x,i)=>`<li><span><b>${x.z}</b><br>${x.s}, ${x.q.toLowerCase()}</span>${btn('del',i,'Togli')}</li>`).join('')}</ul>`;
+h+=`<h3>${e.length?'Un altro punto?':'Dove lo senti?'}</h3><div class="body"><div>${L.map(z=>btn('z',z,z,S.z==z)).join('')}</div><svg viewBox="0 0 84 250" aria-hidden="true"><g fill="none" stroke="var(--line)" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="30" d="M34 70h16l-2 56H36z"/><path stroke-width="13" d="M23 62 14 98 9 136M61 62l9 36 5 38"/><path stroke-width="17" d="M32 130l-1 56-2 48M52 130l1 56 2 48"/><path stroke-width="11" d="M42 34v20"/></g><circle cx="42" cy="21" r="17" fill="var(--line)"/>${Object.keys(P).filter(z=>hot.includes(z)).flatMap(z=>P[z]).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="var(--go)" stroke="var(--bg)" stroke-width="3"/>`).join('')}</svg><div>${R.map(z=>btn('z',z,z,S.z==z)).join('')}</div></div>`;
+if(S.z)h+=`<h3>Che cosa senti?</h3><div class="row">${['Dolore','Bruciore','Rigidità','Gonfiore','Formicolio'].map(s=>btn('s',s,s,S.s==s)).join('')}</div>`;
+if(S.z&&S.s)h+=`<h3>Quanto?</h3><div class="row">${['Poco','Abbastanza','Molto'].map(q=>btn('q',q,q)).join('')}</div>`;
+return h+`<h3><label for="note">Vuoi aggiungere qualcosa?</label></h3><textarea id="note" placeholder="Per esempio: da quando mi sono alzato">${esc(f.n)}</textarea>`}
+function prog(){const y=now.getFullYear(),m=now.getMonth(),n=new Date(y,m+1,0).getDate(),o=(new Date(y,m,1).getDay()+6)%7;let c=0,g='';
+for(let i=1;i<=n;i++){const k=key(new Date(y,m,i)),f=S.feel[k];if(S.done[k])c++;g+=`<span class="${S.done[k]?'d':''} ${f&&f.m!='Bene'?'f':''}">${i}</span>`}
+const fs=Object.keys(S.feel).sort().reverse();
+return `<h2>${c} ${c==1?'giorno':'giorni'} di stretching a ${now.toLocaleDateString('it',{month:'long'})}</h2><div id="cal">${'<span></span>'.repeat(o)+g}</div><p style="margin-top:12px">I giorni pieni sono quelli di stretching. La riga sotto indica un giorno con qualche fastidio.</p>
+<h3>Come stavi</h3><ul>${fs.map(k=>{const f=S.feel[k],[a,b,d]=k.split('-');return `<li><span><b>${new Date(a,b-1,d).toLocaleDateString('it',{weekday:'long',day:'numeric',month:'long'})}</b><br>${f.m}${f.e.map(x=>`<br>${x.z}: ${x.s.toLowerCase()}, ${x.q.toLowerCase()}`).join('')}${f.n?`<br>“${esc(f.n)}”`:''}</span></li>`}).join('')}</ul>
+<h3>Le tue scelte</h3><ul><li><span>Giorni a settimana</span><span class="step"><button data-a="goal" data-v="-1" aria-label="Meno giorni">−</button><b>${S.goal}</b><button data-a="goal" data-v="1" aria-label="Più giorni">+</button></span></li><li><span>Promemoria</span><span class="step"><button data-a="hour" data-v="-1" aria-label="Prima">−</button><b>${S.hour}:00</b><button data-a="hour" data-v="1" aria-label="Dopo">+</button></span></li></ul><p class="box">Questi dati li vedi solo tu.</p>`}
+const draw=()=>{$('app').innerHTML={oggi,sento,prog,guida}[S.tab]();$('nav').innerHTML=[['oggi','Oggi'],['sento','Come sto'],['prog','Progressi']].map(([v,t])=>btn('tab',v,t,S.tab==v||(v=='oggi'&&S.tab=='guida'))).join('');$('show').textContent=`Mostra il promemoria delle ${S.hour}`};
+const next=()=>{const g=S.g;g.i++;g.ph='';if(g.i>=g.l.length&&Object.values(g.f).some(v=>v!='Fastidio'))S.done[T]=1;$('app').scrollTop=0};
+const act={start:()=>{S.g={l:plan().list,i:0,ph:'',f:{}};$('app').scrollTop=0},play,did:()=>{stop();S.g.ph='fb'},back:v=>{delete S.no[v];S.lv[v]=0},quit:()=>{stop();S.g.stop=1;S.g.i=S.g.l.length-1;next()},
+fb:v=>{stop();const g=S.g,k=g.l[g.i];g.f[k]=v;if(v=='Facile')S.lv[k]=(S.lv[k]||0)+1;if(v=='Fastidio')S.no[k]=1;next()},tab:v=>{stop();S.g=null;S.tab=v;S.z=S.s='';$('app').scrollTop=0},done:()=>S.done[T]=1,undo:()=>{delete S.done[T];delete S.min[T]},later:()=>S.later=true,min:v=>S.min[T]=v,day:v=>{S.done[v]?delete S.done[v]:S.done[v]=1},
+mood:v=>{const f=S.feel[T]||{e:[],n:''};S.feel[T]={m:v,e:v=='Bene'?[]:f.e,n:v=='Bene'?'':f.n};S.z=S.s=''},z:v=>{S.z=v;S.s=''},s:v=>S.s=v,q:v=>{const e=S.feel[T].e.filter(x=>!(x.z==S.z&&x.s==S.s));S.feel[T].e=[...e,{z:S.z,s:S.s,q:v}];S.z=S.s='';$('app').scrollTop=0},del:v=>S.feel[T].e.splice(v,1),
+goal:v=>S.goal=Math.min(7,Math.max(1,S.goal+ +v)),hour:v=>S.hour=Math.min(20,Math.max(6,S.hour+ +v))};
+$('phone').addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const{a,v}=b.dataset;act[a](v);if(a=='play')return;const p=$('app').scrollTop;draw();$('app').scrollTop=p;[...document.querySelectorAll(`[data-a="${a}"]`)].find(x=>x.dataset.v==v)?.focus({preventScroll:true})});
+$('phone').addEventListener('input',e=>{if(e.target.id=='note')S.feel[T].n=e.target.value});
+$('show').onclick=()=>{$('push').hidden=false;$('phone').scrollIntoView({block:'nearest'})};$('push').onclick=()=>{$('push').hidden=true;act.tab('oggi');draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);const boot=d=>{if(d?.done)S={...S,...d};draw()};hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>

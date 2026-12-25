@@ -1,19 +1,22 @@
-# :earth_americas: GDP dashboard template
+# App di attività fisica per over 50
 
-A simple Streamlit app showing the GDP of different countries in the world.
+Un'app web in italiano che aiuta gli over 50 a fare stretching con costanza.
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://gdp-dashboard-template.streamlit.app/)
+- **Oggi:** segna lo stretching con un tocco e mostra la settimana.
+- **Guidami:** esercizi da seduti, facoltativi, che si adattano alle risposte.
+- **Come sto:** registra dove si sente fastidio, che cosa si sente e quanto.
+- **Progressi:** calendario del mese, obiettivo settimanale e orario del promemoria.
 
-### How to run it on your own machine
+## Stato
 
-1. Install the requirements
+Per ora è un prototipo in un solo file, `index.html`. I giorni passati sono
+inventati, nulla viene salvato e i promemoria sono simulati.
 
-   ```
-   $ pip install -r requirements.txt
-   ```
+Gli esercizi sono adattati dalle pagine NHS sugli
+[esercizi da seduti](https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/sitting-exercises/)
+e di [flessibilità](https://www.nhs.uk/live-well/exercise/strength-and-flexibility-exercises/flexibility-exercises/).
+Un fisioterapista deve rivederli, insieme alle regole di adattamento, prima dell'uso vero.
 
-2. Run the app
+## Provarlo
 
-   ```
-   $ streamlit run streamlit_app.py
-   ```
+Apri `index.html` nel browser.
