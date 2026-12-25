@@ -40,9 +40,11 @@ npm run check && npm test
 
 ## Metterla online
 
-1. `npx wrangler d1 create app-over-50`, poi copiare `database_id` in `wrangler.jsonc`.
-2. `npm run deploy -- --secrets-file .dev.vars`
-3. `npm run invito -- "Nome" https://indirizzo-dell-app` per ogni persona.
+Il database esiste già e il suo id è in `wrangler.jsonc`.
+
+1. `npm run deploy -- --secrets-file .dev.vars`
+2. `npm run invito -- "Nome" https://indirizzo-dell-app` per ogni persona.
+3. Se qualcuno cambia telefono: lo stesso comando con `--sostituisci`. La cronologia resta.
 
 Il file `.dev.vars` contiene la chiave che firma le notifiche: va conservato e mai pubblicato.
 Se la chiave cambia, ognuno deve riaprire l'app per riavere i promemoria.

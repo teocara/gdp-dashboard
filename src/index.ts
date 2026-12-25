@@ -117,6 +117,8 @@ async function api(req: Request, env: Env, path: string): Promise<Response> {
     case "POST /api/snooze": {
       const at = snoozeMinute(minute, user.hour);
       if (at === null) return fail(409, "tardi");
+      const phone = await env.DB.prepare("SELECT 1 FROM push_subs WHERE user_id = ?").bind(user.id).first();
+      if (!phone) return fail(412, "notifiche");
       const done = await env.DB.prepare(
         `INSERT INTO reminders (user_id, date, snooze_min) VALUES (?, ?, ?)
          ON CONFLICT (user_id, date) DO UPDATE SET snooze_min = excluded.snooze_min WHERE snooze_min IS NULL`,

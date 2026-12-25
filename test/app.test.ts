@@ -89,6 +89,15 @@ describe("records", () => {
     expect(await read(anna)).toMatchObject({ goal: 3, hour: 9, levels: { collo: 1 }, excluded: ["torsione"] });
     expect((await call("PUT", "/api/settings", anna, { goal: 8, hour: 9 })).status).toBe(400);
   });
+  it("postpones only when a phone can receive the reminder", async () => {
+    vi.useFakeTimers({ now: new Date("2027-01-05T09:05:00Z"), toFake: ["Date"] });
+    try {
+      expect((await call("POST", "/api/snooze", anna)).status).toBe(412);
+      await call("PUT", "/api/push", anna, SUB);
+      expect(await (await call("POST", "/api/snooze", anna)).json()).toEqual({ snooze: 725 });
+      expect((await call("POST", "/api/snooze", anna)).status).toBe(409);
+    } finally { vi.useRealTimers(); }
+  });
   it("deletes everything on request", async () => {
     await call("PUT", "/api/day", anna, { date: today(), done: true, minutes: null });
     expect((await call("DELETE", "/api/me", anna, {})).status).toBe(400);

@@ -73,7 +73,7 @@ function oggi() {
   const { list } = today(), feeling = S.feelings[S.today];
   return morning(isDone) + (isDone
     ? `<h2>Fatto, ottimo!</h2><p>Quanto è durato? Puoi anche non dirlo.</p><div class="row">${[5, 10, 20, 30].map((m) => button("minutes", m, `${m}${m === 30 ? "+" : ""} min`, { on: S.days[S.today] === m })).join("")}</div>${button("undo", "", "Ho sbagliato, annulla", { cls: "txt" })}`
-    : `<h2>Ciao ${esc(S.name)}, hai fatto stretching oggi?</h2>${button("done", "", "Sì, fatto", { cls: "go" })}${list.length ? `<div style="margin-top:10px">${button("tab", "guida", `Guidami, circa ${minutes(list, S.levels)} min`, { cls: "wide" })}</div>` : ""}${S.snooze !== null ? `<p class="box">Va bene, te lo ricordo alle ${clock(S.snooze)}.</p>` : permission() === "granted" ? button("snooze", "", "Più tardi", { cls: "txt" }) : ""}`)
+    : `<h2>Ciao ${esc(S.name)}, hai fatto stretching oggi?</h2>${button("done", "", "Sì, fatto", { cls: "go" })}${list.length ? `<div style="margin-top:10px">${button("tab", "guida", `Guidami, circa ${minutes(list, S.levels)} min`, { cls: "wide" })}</div>` : ""}${S.snooze !== null ? `<p class="box">Va bene, te lo ricordo alle ${clock(S.snooze)}.</p>` : ui.push === "on" ? button("snooze", "", "Più tardi", { cls: "txt" }) : ""}`)
     + `<h3>Questa settimana: ${days(count)} su ${S.goal}</h3><div class="wk">${week.map((d, i) => `<button data-action="day" data-value="${d}" class="${done(d) ? "d" : ""} ${d === S.today ? "t" : ""}" ${d > S.today ? "disabled" : ""} aria-pressed="${done(d)}" aria-label="${say(d, { weekday: "long", day: "numeric" })}">${"LMMGVSD"[i]}</button>`).join("")}</div>
 <p style="margin-top:12px">${left > 1 ? `Ne mancano ${left} al tuo obiettivo.` : left === 1 ? "Ne manca uno al tuo obiettivo." : "Obiettivo raggiunto. Niente promemoria fino a lunedì."} Hai dimenticato un giorno? Toccalo.</p>
 <div class="box"><p><b>Come ti senti oggi?</b> ${feeling ? feeling.mood : ""}</p>${button("tab", "sento", feeling ? "Vedi o cambia" : "Raccontalo")}</div>${reminderCard()}`;
@@ -185,7 +185,7 @@ const actions = {
   day(v) { setDay(v, done(v) ? undefined : 0); },
   async snooze() {
     try { S.snooze = (await request("POST", "/api/snooze")).snooze; }
-    catch (e) { warn(e.status === 409 ? "Oggi è tardi per un altro promemoria." : "Non sono riuscito a rimandare. Riprova."); }
+    catch (e) { warn(e.status === 412 ? "I promemoria non sono attivi su questo telefono." : e.status === 409 ? "Oggi è tardi per un altro promemoria." : "Non sono riuscito a rimandare. Riprova."); }
   },
   mood(v) { Object.assign(ui, { zone: "", what: "" }); setFeeling(v === "Bene" ? { mood: v, entries: [], note: "" } : { mood: v }); },
   zone(v) { ui.zone = v; ui.what = ""; },
