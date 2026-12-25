@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ESNext", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ESNext"],
+    "strict": true, "noUncheckedIndexedAccess": true, "allowJs": true, "skipLibCheck": true, "noEmit": true,
+    "types": ["./worker-configuration.d.ts", "@cloudflare/vitest-plugin/types"]
+  },
+  "include": ["src", "test", "public/lists.js", "worker-configuration.d.ts"]
+}

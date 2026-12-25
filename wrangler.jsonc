@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "app-over-50",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/", "/api/*", "/manifest.webmanifest"] },
+  // Created with "wrangler d1 create app-over-50". The id is not a secret.
+  "d1_databases": [{ "binding": "DB", "database_name": "app-over-50", "database_id": "9e3b87b3-a50a-48cd-95f9-1f048266a34e", "migrations_dir": "migrations" }],
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "secrets": { "required": ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] },
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}
